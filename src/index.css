@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* No-Line Rule: All boundaries created through background color shifts */
+  .card-base {
+    @apply bg-surface-container-low rounded-lg md:rounded-xl overflow-hidden;
+  }
+  
+  .card-elevated {
+    @apply bg-surface-container-lowest rounded-lg md:rounded-xl overflow-hidden shadow-ambient;
+  }
+
+  /* Glassmorphism Rule */
+  .glass-panel {
+    @apply bg-surface/80 backdrop-blur-[20px] transition-all duration-300;
+  }
+
+  /* Interactive Elements */
+  .btn-primary {
+    @apply bg-signature-gradient text-on-primary rounded-full px-6 py-3 font-semibold text-center transition-all duration-300 hover:shadow-ambient hover:opacity-95 active:scale-95;
+  }
+  
+  .btn-ghost {
+    @apply text-on-surface hover:bg-surface-dim/30 rounded-full px-6 py-3 font-medium text-center transition-all duration-300;
+  }
+
+  /* Atmospheric Inputs */
+  .input-atmospheric {
+    @apply bg-surface-container-high rounded-md md:rounded-[1.5rem] px-5 py-4 w-full outline-none text-on-surface placeholder:text-outline transition-all duration-300 focus:bg-surface-container focus:ring-2 focus:ring-primary/20;
+  }
+
+  /* Ghost Border fallback if needed */
+  .ghost-border {
+    @apply border border-outline-variant/15;
+  }
+  
+  /* Status slot items */
+  .slot-available {
+    @apply bg-primary-fixed text-on-primary-fixed-variant rounded-md px-4 py-2 text-sm font-semibold uppercase tracking-wider text-center cursor-pointer hover:bg-primary-fixed/80 transition-all;
+  }
+  .slot-selected {
+    @apply bg-signature-gradient text-on-primary rounded-md px-4 py-2 text-sm font-semibold uppercase tracking-wider text-center cursor-pointer shadow-ambient transition-all;
+  }
+  .slot-booked {
+    @apply bg-surface-dim text-outline opacity-50 rounded-md px-4 py-2 text-sm font-semibold uppercase tracking-wider text-center cursor-not-allowed;
+  }
+}
